@@ -1,0 +1,99 @@
+<!-- <div class="cursor-pointer flex flex-col justify-between p-4 border border-gray-300 rounded bg-white hover:shadow-xl transition duration-300 h-full w-full max-w-sm transform hover:scale-[1.02]">
+
+    <div>
+        <div class="mb-4 flex justify-center h-64 items-center">
+            <img src="{{ item.coverImage }}" alt="{{ item.title }}"
+                class="h-full w-auto object-contain rounded drop-shadow-md" />
+        </div>
+
+        <div class="font-bold text-lg mb-2 leading-tight text-center line-clamp-2"
+            title="{{ item.title }}">
+            {{ item.title }}
+        </div>
+
+        <div class="text-sm text-gray-600 text-justify mb-4 line-clamp-4" title="{{ item.desc }}">
+            {{ item.desc }}
+        </div>
+
+        <div class="text-sm mt-auto border-t border-gray-100 pt-3">
+            <div class="flex justify-between">
+                <span class="text-gray-500">Author:</span>
+                <span class="font-medium truncate ml-2 text-gray-900">{{item.author}}</span>
+            </div>
+            <div class="flex justify-between mt-1">
+                <span class="text-gray-500">Rating:</span>
+                <span class="font-medium text-yellow-500">★ {{item.rating}} / 5</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <div class="font-bold text-2xl text-center text-gray-900 mb-3">
+            Rs. {{ item.price }}
+        </div>
+
+        <button (click)="onAddToCart()"
+            class="bg-gray-800 w-full cursor-pointer hover:bg-gray-900 text-white py-2 px-4 rounded transition font-medium shadow-sm active:scale-95">
+            Add to Cart
+        </button>
+    </div>
+</div> -->
+<div class="cursor-pointer flex flex-col justify-between p-4 border border-zinc-300 rounded bg-white 
+         hover:shadow-xl transition duration-300 h-full w-full max-w-sm transform hover:scale-[1.02]">
+
+    <div>
+
+        <!-- IMAGE WRAPPER WITH HOVER EFFECT -->
+        <div class="mb-4 flex justify-center h-64 items-center relative group rounded overflow-hidden">
+
+            <!-- Image -->
+            <img src="{{ item.coverImage }}" alt="{{ item.title }}" class="h-full w-auto object-contain rounded drop-shadow-md transition duration-300 
+                       group-hover:blur-sm" />
+
+            <!-- Hover Overlay Text -->
+            <div class="absolute inset-0 bg-white/40 backdrop-blur-sm flex items-center justify-center 
+                       opacity-0 group-hover:opacity-100 transition duration-300 text-zinc-900 
+                       font-semibold text-lg text-center px-4">
+                Click for more details
+            </div>
+
+        </div>
+
+        <!-- Title -->
+        <div class="font-bold text-lg mb-2 leading-tight text-center line-clamp-2 text-zinc-900"
+            title="{{ item.title }}">
+            {{ item.title }}
+        </div>
+
+        <!-- Description -->
+        <div class="text-sm text-zinc-600 text-justify mb-4 line-clamp-4" title="{{ item.desc }}">
+            {{ item.desc }}
+        </div>
+
+        <!-- Author & Rating -->
+        <div class="text-sm mt-auto border-t border-zinc-200 pt-3">
+            <div class="flex justify-between">
+                <span class="text-zinc-500">Author:</span>
+                <span class="font-medium truncate ml-2 text-zinc-900">{{ item.author }}</span>
+            </div>
+            <div class="flex justify-between mt-1">
+                <span class="text-zinc-500">Rating:</span>
+                <span class="font-medium text-yellow-500">★ {{ item.rating }} / 5</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Price -->
+    <div class="mt-4">
+        <div class="font-bold text-2xl text-center text-zinc-900 mb-3">
+            Rs. {{ item.price }}
+        </div>
+
+        <!-- Add to Cart -->
+        <button (click)="onAddToCart(); $event.stopPropagation()" class="bg-zinc-900 w-full cursor-pointer hover:bg-black text-white 
+                   py-2 px-4 rounded transition font-medium shadow-sm active:scale-95">
+            Add to Cart
+        </button>
+    </div>
+</div>

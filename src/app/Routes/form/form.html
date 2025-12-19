@@ -1,0 +1,206 @@
+<main class="min-h-screen bg-zinc-50">
+    <nav class="flex justify-between sticky top-0 z-10 bg-white p-4 shadow-sm items-center border-b border-zinc-200">
+        <div class="flex gap-3 items-center">
+            <div class="text-xl font-bold text-zinc-800">
+                <span class="sm:hidden">S. Study</span>
+                <span class="hidden sm:block">Research Survey</span>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-1 hover:bg-zinc-200 p-1 px-2 rounded cursor-pointer transition text-zinc-600"
+                (click)="toggleModal('Modal')">
+                <img src="https://img.icons8.com/?size=100&id=77&format=png&color=000000" width="18px" height="18px"
+                    alt="Info">
+                <span class="text-sm font-medium">Privacy Info</span>
+            </div>
+        </div>
+
+        <div class="flex gap-2 sm:gap-4 items-center">
+            <button
+                class="px-4 py-2 bg-zinc-700 text-white hover:bg-zinc-800 rounded font-bold transition text-xs sm:text-sm shadow-md"
+                (click)="toggleModal('ProceedModal')">
+                Proceed to Submit
+            </button>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto p-6 mt-4">
+        <header class="mb-8">
+            <h1 class="text-2xl font-bold text-zinc-900">Participant Profile</h1>
+            <p class="text-zinc-500 mt-2">Please answer the following questions. Your responses are anonymous and help
+                us contextualize our research data.</p>
+        </header>
+
+        <form #myForm="ngForm" class="space-y-8 bg-white p-8 rounded-xl border border-zinc-200 shadow-sm">
+            <div>
+                <label class="block font-semibold text-zinc-800 mb-2">1. What is your age group?</label>
+                <select name="ageGroup" ngModel required
+                    class="w-full p-2.5 bg-zinc-50 border border-zinc-300 rounded-lg focus:ring-zinc-500 focus:border-zinc-500 text-zinc-700">
+                    <option value="" selected disabled>Select an option</option>
+                    <option value="under 17">&lt; 17</option>
+                    <option value="18-24">18–24</option>
+                    <option value="25-34">25–34</option>
+                    <option value="35-44">35–44</option>
+                    <option value="45-54">45–54</option>
+                    <option value="55-64">55–64</option>
+                    <option value="65+">65+</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-semibold text-zinc-800 mb-3">2. How would you rate your IT literacy
+                    level?</label>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    <label
+                        class="flex items-center gap-2 p-3 border border-zinc-200 rounded-lg cursor-pointer hover:bg-zinc-50">
+                        <input type="radio" name="it_lit" value="Beginner" ngModel class="accent-zinc-700">
+                        <span class="text-sm">Beginner</span>
+                    </label>
+                    <label
+                        class="flex items-center gap-2 p-3 border border-zinc-200 rounded-lg cursor-pointer hover:bg-zinc-50">
+                        <input type="radio" name="it_lit" value="Intermediate" ngModel class="accent-zinc-700">
+                        <span class="text-sm">Intermediate</span>
+                    </label>
+                    <label
+                        class="flex items-center gap-2 p-3 border border-zinc-200 rounded-lg cursor-pointer hover:bg-zinc-50">
+                        <input type="radio" name="it_lit" value="Advanced" ngModel class="accent-zinc-700">
+                        <span class="text-sm">Advanced</span>
+                    </label>
+                    <label
+                        class="flex items-center gap-2 p-3 border border-zinc-200 rounded-lg cursor-pointer hover:bg-zinc-50">
+                        <input type="radio" name="it_lit" value="Expert" ngModel class="accent-zinc-700">
+                        <span class="text-sm">Expert</span>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-semibold text-zinc-800 mb-2">3. Which hand is your dominant hand?</label>
+                <div class="flex gap-6">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="dominantHand" value="Right" ngModel class="accent-zinc-700"> Right
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="dominantHand" value="Left" ngModel class="accent-zinc-700"> Left
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="dominantHand" value="Ambidextrous" ngModel class="accent-zinc-700">
+                        Ambidextrous
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-semibold text-zinc-800 mb-2">4. Which hand are you using for the mouse/trackpad
+                    right now?</label>
+                <div class="flex gap-6">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="currentMouseHand" value="Right" ngModel class="accent-zinc-700"> Right
+                        Hand
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="currentMouseHand" value="Left" ngModel class="accent-zinc-700"> Left
+                        Hand
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-semibold text-zinc-800 mb-2">5. What type of device are you using?</label>
+                <select name="deviceType" ngModel
+                    class="w-full p-2.5 bg-zinc-50 border border-zinc-300 rounded-lg text-zinc-700">
+                    <option value="" selected disabled>Select device type</option>
+                    <option value="External Mouse">External Mouse (Optical/Laser)</option>
+                    <option value="Trackpad">Laptop Trackpad</option>
+                    <option value="Trackball">Trackball</option>
+                    <option value="Stylus">Stylus / Tablet Pen</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-semibold text-zinc-800 mb-1">6. Do you have any conditions affecting hand
+                    movement? <span class="text-xs font-normal text-zinc-400">(Optional)</span></label>
+                <p class="text-xs text-zinc-500 mb-3">e.g., Arthritis, Carpal Tunnel, Tremors</p>
+                <input type="text" name="medicalConditions" ngModel placeholder="Specify if any..."
+                    class="w-full p-2.5 bg-zinc-50 border border-zinc-300 rounded-lg text-zinc-700">
+            </div>
+
+            <div>
+                <label class="block font-semibold text-zinc-800 mb-2">7. Are you currently experiencing any hand or
+                    wrist fatigue?</label>
+                <div class="flex justify-between items-center max-w-sm">
+                    <span class="text-xs text-zinc-500">None</span>
+                    <input type="range" name="fatigueLevel" ngModel min="1" max="5" class="w-full mx-4 accent-zinc-700">
+                    <span class="text-xs text-zinc-500">Severe</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-semibold text-zinc-800 mb-2">8. How much time do you spend using a computer
+                    daily?</label>
+                <select name="dailyUsageTime" ngModel
+                    class="w-full p-2.5 bg-zinc-50 border border-zinc-300 rounded-lg text-zinc-700">
+                    <option value="" selected disabled>Select average time</option>
+                    <option value="&lt;1hr">Less than 1 hour</option>
+                    <option value="1-4hrs">1–4 hours</option>
+                    <option value="4-8hrs">4–8 hours</option>
+                    <option value="8hrs+">8+ hours</option>
+                </select>
+            </div>
+
+        </form>
+
+        <footer class="mt-12 mb-20 text-center">
+            <p class="text-zinc-400 text-sm italic">Thank you for your contribution to this study.</p>
+        </footer>
+    </div>
+</main>
+
+
+
+<div id="Modal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white w-full max-w-md rounded-lg p-6 shadow-lg border border-zinc-200 flex flex-col gap-3">
+        <p class="font-bold text-lg text-center">About This Test (3/3)</p>
+        <div>
+            Please note that your mouse movement data is <strong>not</strong> being captured during this session. This
+            part of the test consists of a survey that you are required to fill out.
+        </div>
+
+        <div>
+            Your task is to read through the questions and provide your responses. While some questions are optional, we
+            encourage you to answer as many as possible. You may take your time to complete the survey at your own pace.
+            Once you have finished all the questions, click the <strong>“Proceed”</strong> button located at the
+            top-right corner of the page to continue to the next part of the test.
+        </div>
+
+        <footer class="flex justify-end">
+            <button class="bg-zinc-700 p-3 text-white rounded cursor-pointer hover:bg-zinc-800"
+                (click)="toggleModal('Modal');">Continue</button>
+        </footer>
+    </div>
+</div>
+
+<div id="ProceedModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white w-full max-w-sm rounded-lg p-6 shadow-lg border border-zinc-200 flex flex-col gap-4">
+        <p class="font-bold text-lg text-center">Confirm Submission</p>
+
+        <p class="text-center text-zinc-600">
+            Are you sure you are ready to submit your responses? You won't be able to change your answers after this
+            point.
+        </p>
+        <p class="w-full border p-2 rounded border-red-300 bg-red-100 text-red-500"
+        [ngClass]="{
+            'hidden' : errMessage.length == 0
+        }">
+            {{errMessage}}
+        </p>
+
+        <footer class="flex justify-end gap-2">
+            <button class="px-4 py-2 text-zinc-600 hover:text-zinc-800 font-medium cursor-pointer"
+                (click)="toggleModal('ProceedModal')">Cancel</button>
+            <button (click)="submitSurvey(myForm)"
+                class="bg-zinc-700 px-6 py-2 text-white rounded cursor-pointer hover:bg-zinc-800 transition-colors">
+                Submit Survey
+            </button>
+        </footer>
+    </div>
+</div>

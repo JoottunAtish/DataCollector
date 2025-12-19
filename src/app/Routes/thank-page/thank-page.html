@@ -1,0 +1,45 @@
+<main class="min-h-screen bg-zinc-50 flex items-center justify-center p-4">
+    <div
+        class="max-w-xl w-full bg-white rounded-lg border border-zinc-200 shadow-xl overflow-hidden animate-in fade-in zoom-in duration-500">
+
+        <div class="h-3 bg-zinc-700 w-full"></div>
+
+        <div class="p-8 sm:p-12 flex flex-col items-center text-center">
+
+            <div class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-600" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-bold text-zinc-900 mb-4">Submission Complete</h1>
+            <p class="text-zinc-600 text-lg leading-relaxed mb-8">
+                Thank you for participating in our <strong>Bot Detection Research Study</strong>.
+                Your data has been successfully and anonymously recorded.
+            </p>
+
+            <div class="w-full bg-zinc-50 rounded-2xl p-6 mb-8 text-left border border-zinc-100">
+                <h2 class="text-sm font-bold uppercase tracking-widest text-zinc-400 mb-3">Why your data matters</h2>
+                <p class="text-sm text-zinc-500 leading-relaxed">
+                    By analyzing natural human movement and correlating it with user-provided context,
+                    we are building more resilient systems that can distinguish between human behavior
+                    and sophisticated automated scripts. This is vital for the future of web security.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 w-full">
+                <button routerLink="/home" (click)="destroySession()"
+                    class="flex-1 px-6 py-3 bg-zinc-800 text-white font-semibold rounded-xl hover:bg-zinc-950 transition shadow-md active:scale-95">
+                    Restart Simulation
+                </button>
+            </div>
+
+            <footer class="mt-10 pt-6 border-t border-zinc-100 w-full">
+                <p class="text-[11px] text-zinc-400 uppercase tracking-tighter">
+                    © Atish Joottun 2025
+                </p>
+            </footer>
+        </div>
+    </div>
+</main>

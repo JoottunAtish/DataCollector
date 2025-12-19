@@ -1,0 +1,221 @@
+<main class="min-h-screen bg-white">
+    <nav
+        class="p-3 sm:p-4 sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 bg-zinc-100/95 backdrop-blur-sm">
+        <div class="flex gap-2 items-center min-w-0">
+            <h1 class="font-bold text-base sm:text-xl truncate">Wiki-Page Simulation</h1>
+
+            <div (click)="showModal('infoModal')"
+                class="flex items-center gap-1 hover:bg-zinc-200 p-1.5 rounded cursor-pointer transition">
+                <img src="https://img.icons8.com/?size=100&id=77&format=png&color=000000" class="w-4 h-4 sm:w-5 sm:h-4"
+                    alt="Info">
+                <span class="hidden sm:inline text-sm font-medium">Info</span>
+            </div>
+
+            <div id="captureIndication"
+                class="bg-green-100 border border-green-200 px-2 py-1 rounded-full flex items-center gap-2" [ngClass]="{
+                    'hidden' : !this.mouseMove.getTrackingStatus(),
+                }">
+                <div class="w-2 h-2 bg-green-600 rounded-full animate-pulse"></div>
+                <span class="text-[10px] sm:text-xs font-medium text-green-800 uppercase tracking-wider">Live</span>
+            </div>
+        </div>
+
+        <div class="flex gap-2 items-center">
+            <button (click)="showConfirmModal()"
+                class="px-4 py-2 bg-zinc-700 text-white hover:bg-zinc-800 rounded font-bold transition text-xs sm:text-sm shadow-md">
+                Proceed
+            </button>
+        </div>
+    </nav>
+
+    <div class="py-6 sm:py-10">
+        <h1 class="font-bold text-2xl sm:text-4xl text-center px-4 leading-tight">Bot detection - Why is it important?
+        </h1>
+
+        <div class="flex items-center w-full max-w-2xl px-4 sm:mx-auto mt-6">
+            <div class="flex gap-3 items-center cursor-not-allowed p-1">
+                <div class="w-10 h-10 bg-zinc-200 rounded-full flex items-center justify-center font-bold text-sm">AJ
+                </div>
+                <p class="text-sm font-medium">Atish Joottun</p>
+            </div>
+            <div class="ml-auto text-right">
+                <p class="text-xs text-gray-500 italic">6 mins Read</p>
+                <div class="text-[10px] sm:text-xs text-gray-400">Date Published: 01 Jan 2024</div>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8 px-4 sm:px-10 lg:px-20 max-w-7xl mx-auto mt-8">
+
+            <aside class="hidden lg:flex w-1/4 flex-col gap-8 sticky top-24 h-fit">
+                <div class="bg-zinc-50 p-6 rounded-lg border border-gray-200">
+                    <h2 class="font-bold text-sm uppercase tracking-wider text-gray-500 mb-4">Contents</h2>
+                    <ul class="flex flex-col gap-3 text-sm text-zinc-700">
+                        <li class="hover:text-black cursor-not-allowed border-l-2 border-zinc-400 pl-3 font-medium">1.
+                            Introduction</li>
+                        <li class="hover:text-black cursor-not-allowed border-l-2 border-transparent pl-3">2. Historical
+                            Context</li>
+                        <li class="hover:text-black cursor-not-allowed border-l-2 border-transparent pl-3">3. Modern
+                            Detection Methods</li>
+                        <li class="hover:text-black cursor-not-allowed border-l-2 border-transparent pl-3">4. Impact on
+                            Cybersecurity</li>
+                        <li class="hover:text-black cursor-not-allowed border-l-2 border-transparent pl-3">5. Future
+                            Implications</li>
+                    </ul>
+                </div>
+
+                <div class="px-2">
+                    <h2 class="font-bold text-sm uppercase tracking-wider text-gray-500 mb-4">Related Topics</h2>
+                    <div class="flex flex-col gap-4">
+                        <div class="group cursor-not-allowed">
+                            <p class="text-blue-700 font-medium group-hover:underline">Machine Learning in Security</p>
+                            <p class="text-xs text-gray-500">How AI identifies non-human patterns.</p>
+                        </div>
+                        <div class="group cursor-not-allowed">
+                            <p class="text-blue-700 font-medium group-hover:underline">The Turing Test</p>
+                            <p class="text-xs text-gray-500">Foundational concepts of AI behavior.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-300 text-sm rounded shadow-sm">
+                    <div class="bg-zinc-200 p-2 font-bold text-center border-b border-gray-300">Quick Stats</div>
+                    <div class="p-3 flex flex-col gap-2">
+                        <div class="flex justify-between border-b border-gray-100 pb-1">
+                            <span class="font-semibold text-gray-600">Total Bots:</span>
+                            <span>~47% of traffic</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Complexity:</span>
+                            <span class="text-red-600 font-medium">High</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <article class="w-full lg:w-3/4 text-base sm:text-lg text-zinc-800 leading-relaxed text-justify space-y-8">
+
+                <section class="w-full">
+                    <h2 class="text-xl sm:text-2xl font-bold mb-4 border-b border-gray-300 text-zinc-800">1.
+                        Introduction</h2>
+                    <p class="mb-4">
+                        Bot detection is a critical subset of cybersecurity focused on identifying and managing
+                        automated scripts that interact with web services. In the modern digital landscape, "bots"
+                        represent a vast spectrum of automation, ranging from essential search engine crawlers to
+                        sophisticated malicious actors designed for data theft or service disruption. As internet
+                        traffic grows, the ability to accurately distinguish between a human user and a programmed
+                        script has become the cornerstone of web integrity.
+                    </p>
+                </section>
+
+                <section class="w-full">
+                    <h2 class="text-xl sm:text-2xl font-bold mb-4 border-b border-gray-300 text-zinc-800">2. Historical
+                        Context</h2>
+                    <p class="mb-4">
+                        The evolution of bot detection began in the early 2000s with the advent of the
+                        <strong>CAPTCHA</strong> (Completely Automated Public Turing test to tell Computers and Humans
+                        Apart). Early iterations focused on simple text distortion that optical character recognition
+                        (OCR) software struggled to interpret.
+                    </p>
+                    <p>
+                        As bot developers utilized basic machine learning to solve these puzzles, detection shifted
+                        toward "challenge-response" systems and IP rate limiting. This era was characterized by a
+                        "cat-and-mouse" game where simple static rules were often enough to block the majority of
+                        automated scripts.
+                    </p>
+                </section>
+
+                <section class="w-full">
+                    <h2 class="text-xl sm:text-2xl font-bold mb-4 border-b border-gray-300 text-zinc-800">3. Modern
+                        Detection Methods</h2>
+                    <p class="mb-4">
+                        Today, detection has moved beyond what a user *knows* (like a password) or *solves* (like a
+                        puzzle) to how a user <strong>behaves</strong>. Modern frameworks utilize three primary pillars:
+                    </p>
+                    <ul class="list-disc ml-5 sm:ml-8 mb-4 flex flex-col gap-2">
+                        <li><strong>Biometric Telemetry:</strong> Analyzing the subtle "noise" in human interaction,
+                            such as mouse jitter, touch-screen pressure, and typing rhythm.</li>
+                        <li><strong>Device Fingerprinting:</strong> Collecting browser attributes (canvas rendering,
+                            header order, battery status) to identify "headless" browsers often used by bots.</li>
+                        <li><strong>Behavioral Heuristics:</strong> Monitoring the navigation path. A human usually
+                            views a homepage before a checkout page; a bot might jump directly to a hidden API endpoint.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="w-full">
+                    <h2 class="text-xl sm:text-2xl font-bold mb-4 border-b border-gray-300 text-zinc-800">4. Impact on
+                        Cybersecurity</h2>
+                    <p class="mb-4">
+                        The failure to implement robust detection has severe consequences for enterprise security.
+                        <strong>Credential Stuffing</strong> is perhaps the most prevalent threat, where bots test
+                        millions of leaked username/password combinations across various platforms. Furthermore,
+                        "Inventory Hoarding" bots can devastate e-commerce by holding items in carts to prevent real
+                        customers from purchasing, often seen during high-demand product launches.
+                    </p>
+                </section>
+
+                <section class="w-full pb-10">
+                    <h2 class="text-xl sm:text-2xl font-bold mb-4 border-b border-gray-300 text-zinc-800">5. Future
+                        Implications</h2>
+                    <p class="mb-4">
+                        As Generative AI becomes more accessible, we are entering the era of the <strong>"Humanoid
+                            Bot."</strong> These agents can generate realistic text, simulate "erratic" mouse movements,
+                        and even bypass vision-based challenges using advanced neural networks.
+                    </p>
+                    <p>
+                        The future of bot detection likely lies in <strong>Zero-Trust Architecture</strong>, where every
+                        interaction is continuously verified throughout a session rather than just at the login gate.
+                        This ensures that even if a bot bypasses initial checks, its long-term behavior will eventually
+                        trigger a flag.
+                    </p>
+                </section>
+            </article>
+        </div>
+    </div>
+
+    <footer class="border-t border-zinc-200">
+        <p class="text-center p-6 text-xs text-gray-500">© 2025 Atish Joottun. All rights reserved.</p>
+    </footer>
+</main>
+
+
+<div id="infoModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div class="bg-white w-full max-w-lg rounded-lg p-6 shadow-lg border border-zinc-200 flex flex-col gap-3">
+        <p class="font-bold text-lg text-center">About This Test (2/3)</p>
+        <div>
+            This test consists of three parts that must be completed in order.
+        </div>
+
+        <div>
+            This is a simulated Wikipedia page, and you’ll see one full article to read through. There aren’t any links
+            or extra pages, just the text in front of you.
+            Take your time and read the article at your own pace (it’s about a 5-minute read). When you’re done and
+            ready to move on, just hit the <strong>“Proceed”</strong> button in the top-right corner.
+        </div>
+
+        <footer class="flex justify-end gap-3">
+            <button class="p-3 text-zinc-800 rounded cursor-pointer hover:bg-zinc-300"
+                (click)="hideModal('infoModal')">Cancel</button>
+            <button class="p-3 rounded" [ngClass]="{
+                'cursor-not-allowed bg-gray-300 text-gray-500' : mouseMove.getTrackingStatus(),
+                'bg-zinc-700 text-white cursor-pointer hover:bg-zinc-800' : !mouseMove.getTrackingStatus()
+            }" (click)="continue()">Continue</button>
+        </footer>
+
+    </div>
+</div>
+
+
+<div id="confirmModal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white w-full max-w-md rounded-lg p-6 shadow-lg border border-zinc-200 flex flex-col gap-3">
+        <p class="font-bold text-lg text-center">End This Simulation (1/3)</p>
+        
+        <div>End This Simulation (2/3)</div>
+
+        <footer class="flex justify-end gap-3">
+                        <button class="bg-zinc-100 p-3 rounded cursor-pointer hover:bg-zinc-200" (click)="hideConfirmModal()">No</button>
+            <button class="bg-zinc-700 p-3 text-white rounded cursor-pointer hover:bg-zinc-800"
+                (click)="saveData()">Proceed</button>
+        </footer>
+    </div>
+</div>

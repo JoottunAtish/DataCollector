@@ -1,0 +1,55 @@
+<main class="min-h-screen bg-zinc-100 flex items-center justify-center p-6">
+    <div class="bg-white border border-zinc-200 rounded-lg max-w-2xl w-full p-8 space-y-6">
+
+        <!-- Title -->
+        <h1 class="text-3xl md:text-4xl font-semibold text-center text-zinc-800">
+            Bot Detection Data Collection Framework
+        </h1>
+
+        <!-- Project Description -->
+        <section class="p-4 bg-zinc-50 border border-zinc-200 rounded-md">
+            <h2 class="text-zinc-700 font-medium mb-1">Project Description</h2>
+            <p class="text-zinc-600 text-sm leading-relaxed text-justify">
+                This project collects simple interaction data such as mouse movements and clicks. This helps us understand the difference between real users and bots. All data
+                is anonymous and used only for a Final Year Project at the University of Mauritius.
+            </p>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="p-4 bg-zinc-50 border border-zinc-200 rounded-md">
+            <h2 class="text-zinc-700 font-medium mb-1">Disclaimer</h2>
+            <p class="text-zinc-600 text-sm leading-relaxed text-justify">
+                This system is for research purposes only. No personal information is collected, and no data will be
+                shared or used outside this project.
+            </p>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="p-4 bg-zinc-50 border border-zinc-200 rounded-md">
+            <h2 class="text-zinc-700 font-medium mb-1">Privacy Notice</h2>
+            <p class="text-zinc-600 text-sm leading-relaxed text-justify">
+                While using this page, some anonymous interaction data may be collected. If you do not wish to
+                participate, simply stop using the page.
+            </p>
+        </section>
+
+        <!-- Consent -->
+        <section class="p-4 bg-zinc-50 border border-zinc-200 rounded-md">
+            <h2 class="text-zinc-700 font-medium mb-1">Consent</h2>
+            <p class="text-zinc-600 text-sm leading-relaxed text-justify">
+                By continuing to use this site, you agree that your anonymous interaction data may be used for this
+                research project.
+            </p>
+        </section>
+
+        <footer class="flex justify-end">
+            <button (click)="showModal = true" class="bg-zinc-300 p-3 px-7 rounded-md hover:bg-zinc-600 hover:text-white cursor-pointer transition">Proceed to Survey</button>
+        </footer>
+    </div>
+</main>
+
+@if (showModal) {
+    <app-modal
+       (onCancel)="showModal = false" 
+    ></app-modal>
+}
