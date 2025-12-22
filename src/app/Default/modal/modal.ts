@@ -2,10 +2,11 @@ import { Component, EventEmitter, input, output, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { env } from "../../environment";
 import { Router } from '@angular/router';
+import { NgClass } from "@angular/common";
 
 @Component({
   selector: 'app-modal',
-  imports: [FormsModule],
+  imports: [FormsModule, NgClass],
   templateUrl: './modal.html',
   styleUrl: './modal.css',
 })
