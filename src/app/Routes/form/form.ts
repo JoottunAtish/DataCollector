@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from "@angular/forms";
 import { createClient } from '@supabase/supabase-js';
-import { createInvalidObservableTypeError } from 'rxjs/internal/util/throwUnobservableError';
 import { env } from '../../environment';
 import { Router } from '@angular/router';
 import { NgClass } from "@angular/common";
+import { MouseMovementTracker } from '../../Data/mouseMovement';
 
 @Component({
   selector: 'app-form',
@@ -14,6 +14,7 @@ import { NgClass } from "@angular/common";
 })
 export class Form {
   private router = inject(Router)
+  private mouseMove = inject(MouseMovementTracker)
 
   errMessage = ""
 
@@ -60,15 +61,22 @@ export class Form {
     if (error) {
        console.error('Supabase insertion failed:', error);
        this.errMessage = "An unexpected error has occurred. Please submit again";
+
     } else {
       console.log("Supabase success")
+      this.mouseMove.stopTracking()
+      this.mouseMove.insertDataToSupabase("survey")
       this.router.navigate((['/thankyou']))
     }
-
   }
 
   getSessionID() {
     return localStorage.getItem("session_id")
+  }
+
+  startTracker() {
+    this.toggleModal("Modal");
+    this.mouseMove.startTracking()
   }
 
 }

@@ -157,12 +157,11 @@
 
 
 
-<div id="Modal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 hidden">
+<div id="Modal" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
     <div class="bg-white w-full max-w-md rounded-lg p-6 shadow-lg border border-zinc-200 flex flex-col gap-3">
         <p class="font-bold text-lg text-center">About This Test (3/3)</p>
         <div>
-            Please note that your mouse movement data is <strong>not</strong> being captured during this session. This
-            part of the test consists of a survey that you are required to fill out.
+            This part of the test consists of a survey that you are required to fill out.
         </div>
 
         <div>
@@ -174,7 +173,7 @@
 
         <footer class="flex justify-end">
             <button class="bg-zinc-700 p-3 text-white rounded cursor-pointer hover:bg-zinc-800"
-                (click)="toggleModal('Modal');">Continue</button>
+                (click)="startTracker();">Continue</button>
         </footer>
     </div>
 </div>
